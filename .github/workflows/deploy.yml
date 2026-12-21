@@ -14,7 +14,7 @@ jobs:
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: nt23.unoeuro.com
+          server: ftp.simply.com
           username: itsybit.se
           password: ${{ secrets.ITSYBIT_FTP_PASSWORD }}
           local-dir: ./
