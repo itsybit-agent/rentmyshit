@@ -97,8 +97,8 @@ document.getElementById('addFirstItemForm').addEventListener('submit', async fun
   try {
     const result = await RMS.createListing(data);
     const fileInput = document.getElementById('firstItemPhoto');
-    if (fileInput.files[0] && result && result.id) {
-      await RMS.uploadListingImage(createdSlug, result.id, fileInput.files[0]);
+    if (fileInput.files[0] && result && (result.itemId || result.id)) {
+      await RMS.uploadListingImage(createdSlug, result.itemId || result.id, fileInput.files[0]);
     }
   } catch (err) {
     console.error('Add item failed:', err);

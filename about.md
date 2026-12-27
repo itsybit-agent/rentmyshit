@@ -7,7 +7,7 @@ I built FörRåd because I wanted something stupidly simple. You create a page, 
 **Features:**
 - Owner pages with a custom slug and PIN-based access — no login or account needed
 - Add, edit, and delete items with daily rates, categories, photos, and condition notes
-- Client-side image compression and upload to Supabase Storage
+- Client-side image compression and upload to the RentMyStuff API (kept on the host, one photo per item)
 - Shareable private link — only people with the link can browse your stuff
 - Borrowers request items by picking dates and entering their email
 - Email-driven flow: confirmation links let borrowers view, edit dates, or cancel
@@ -20,6 +20,6 @@ I built FörRåd because I wanted something stupidly simple. You create a page, 
 - Vanilla HTML/CSS/JS — zero build step, no framework, no bundler
 - Slice-based architecture: each feature is a self-contained folder
 - Event-sourced backend via shared .NET API (FileEventStore)
-- Supabase Storage for item photos (client-side compressed)
+- Item photos kept by the API on the shared host (client-side compressed, max 300 KB)
 - PIN + email token auth — no sessions, no cookies, no OAuth
 - Newspaper-inspired design system: Bebas Neue + Space Grotesk, warm paper tones

@@ -40,9 +40,12 @@ function deleteListing(slug, id) {
 
 async function uploadListingImage(slug, id, file) {
   if (!window.ImageUpload) throw new Error('ImageUpload library not loaded');
-  const publicUrl = await ImageUpload.compressAndUpload(file, id);
-  await updateListing(slug, id, { photoUrl: publicUrl });
-  return { url: publicUrl };
+  const res = await ImageUpload.compressAndUpload(file, slug, id);
+  return { url: RMS.photoSrc(res.photoUrl) };
+}
+
+function removeListingImage(slug, id) {
+  return RMS.apiFetch(`/pages/${encodeURIComponent(slug)}/items/${encodeURIComponent(id)}/photo`, { method: 'DELETE' });
 }
 
 Object.assign(window.RMS, {
@@ -51,4 +54,5 @@ Object.assign(window.RMS, {
   updateListing,
   deleteListing,
   uploadListingImage,
+  removeListingImage,
 });

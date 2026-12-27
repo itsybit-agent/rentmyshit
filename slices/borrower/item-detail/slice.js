@@ -48,7 +48,7 @@ function renderItem(data) {
   document.getElementById('breadcrumbItem').textContent = data.name;
 
   // Hero image
-  const heroSrc = data.image_url || data.photoUrl;
+  const heroSrc = data.image_url || RMS.photoSrc(data.photoUrl);
   if (heroSrc) {
     document.getElementById('itemHero').innerHTML = `<img src="${esc(heroSrc)}" alt="${esc(data.name)}">`;
   }
