@@ -43,7 +43,7 @@ function renderItems(listings) {
   listings.forEach(item => {
     const status = item.status || 'available';
     const badge = StatusBadge.render(status);
-    const thumbSrc = item.photoUrl || item.image_url;
+    const thumbSrc = RMS.photoSrc(item.photoUrl) || item.image_url;
     const thumb = thumbSrc
       ? `<img src="${esc(thumbSrc)}" alt="${esc(item.name)}">`
       : `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--faint);"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
@@ -125,8 +125,25 @@ function openEditModal(id) {
   document.getElementById('editItemDesc').value = item.description || '';
   const conditions = Array.isArray(item.condition_notes) ? item.condition_notes.join('\n') : (item.condition_notes || '');
   document.getElementById('editItemConditions').value = conditions;
+  const removeBtn = document.getElementById('removeItemPhoto');
+  removeBtn.style.display = item.photoUrl ? '' : 'none';
   Modal.open('editItemModal');
 }
+
+// Remove the item's photo (its file is deleted on the server)
+document.getElementById('removeItemPhoto').addEventListener('click', async function () {
+  const id = document.getElementById('editItemId').value;
+  try {
+    await RMS.removeListingImage(slug, id);
+    Toast.show('Photo removed');
+  } catch (err) {
+    console.error('Remove photo failed:', err);
+    Toast.show('Could not remove the photo', 'error');
+    return;
+  }
+  Modal.close('editItemModal');
+  loadItems();
+});
 
 // Auto-open edit modal if ?edit= param
 const editParam = new URLSearchParams(window.location.search).get('edit');

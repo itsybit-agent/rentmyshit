@@ -12,12 +12,8 @@ function createListing(data) {
 
 async function uploadListingImage(slug, id, file) {
   if (!window.ImageUpload) throw new Error('ImageUpload library not loaded');
-  const publicUrl = await ImageUpload.compressAndUpload(file, id);
-  await RMS.apiFetch(`/pages/${encodeURIComponent(slug)}/items/${encodeURIComponent(id)}`, {
-    method: 'PUT',
-    body: JSON.stringify({ photoUrl: publicUrl }),
-  });
-  return { url: publicUrl };
+  const res = await ImageUpload.compressAndUpload(file, slug, id);
+  return { url: RMS.photoSrc(res.photoUrl) };
 }
 
 Object.assign(window.RMS, {

@@ -156,7 +156,7 @@ function renderDashboard(data) {
     activeDivider.style.display = '';
     activeBookings.forEach(b => {
       const thumb = b.itemPhoto
-        ? `<img src="${esc(b.itemPhoto)}" style="width:48px;height:48px;object-fit:cover;border-radius:4px;flex-shrink:0;">`
+        ? `<img src="${esc(RMS.photoSrc(b.itemPhoto))}" style="width:48px;height:48px;object-fit:cover;border-radius:4px;flex-shrink:0;">`
         : `<div style="width:48px;height:48px;background:var(--rule);border-radius:4px;flex-shrink:0;"></div>`;
       activeList.insertAdjacentHTML('beforeend', `
         <div style="display:flex;align-items:center;gap:var(--space-md);padding:var(--space-md) 0;border-bottom:1px solid var(--rule);">

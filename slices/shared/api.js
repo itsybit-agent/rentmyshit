@@ -5,8 +5,14 @@
 
 const API_BASE = localStorage.getItem('rms_api_base') || 'https://labsapi-hmeva5cfhdfkejhz.westeurope-01.azurewebsites.net/api/rms';
 const SITE_BASE = localStorage.getItem('rms_site_base') || 'https://rentmystuff.itsybit.se';
-const SUPABASE_URL = 'https://qalzmunlszchouocfruz.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFhbHptdW5sc3pjaG91b2NmcnV6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIyNjE5MTgsImV4cCI6MjA4NzgzNzkxOH0.EUkps4XTR2-Ec1Yh5ZkpbnoWRry88vAbMJJIOiLSxQ0';
+
+// Item photos are kept by the API itself; the API sends their address as a path
+// (/api/rms/photos/<id>), which is relative to the API's host, not this site.
+function photoSrc(url) {
+  if (!url) return url;
+  if (url.startsWith('/api/rms/')) return API_BASE.replace(/\/api\/rms$/, '') + url;
+  return url;
+}
 
 const API_ERROR_MESSAGES = {
   400: 'Something looks wrong with that request.',
@@ -46,7 +52,6 @@ async function apiFetch(path, options = {}) {
 Object.assign(window.RMS, {
   API_BASE,
   SITE_BASE,
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY,
+  photoSrc,
   apiFetch,
 });
